@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile Card Generator</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <h1>Profile Card Generator</h1>
+  <div class="layout">
+    <form id="profile-form" novalidate>
+      <label for="name">Name</label>
+      <input id="name" name="name" maxlength="60" autocomplete="name">
+      <p class="error" id="name-error"></p>
+      <label for="bio">Bio <span class="muted" id="bio-count">0 / 280</span></label>
+      <textarea id="bio" name="bio" rows="4" maxlength="280"></textarea>
+      <p class="error" id="bio-error"></p>
+      <label for="image_url">Image URL (https://)</label>
+      <input id="image_url" name="image_url" type="url" placeholder="https://...">
+      <p class="error" id="image_url-error"></p>
+      <button type="submit" id="create">Create card</button>
+      <p id="message" role="status"></p>
+    </form>
+    <section id="card-area" aria-live="polite"></section>
+  </div>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

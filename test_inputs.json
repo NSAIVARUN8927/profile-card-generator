@@ -1,0 +1,156 @@
+[
+  {
+    "case": "a normal profile",
+    "body": {
+      "name": "Asha Verma",
+      "bio": "Final-year student who enjoys UI design, chess and filter coffee.",
+      "image_url": "https://virtualwork.in/project-files/full-stack-development/avatars/avatar-1.png"
+    },
+    "expect": 200
+  },
+  {
+    "case": "HTML in the bio is accepted and returned unchanged",
+    "body": {
+      "name": "Asha Verma",
+      "bio": "<b>hi</b>",
+      "image_url": "https://virtualwork.in/project-files/full-stack-development/avatars/avatar-1.png"
+    },
+    "expect": 200
+  },
+  {
+    "case": "symbols in the name",
+    "body": {
+      "name": "Tom & Jerry <3",
+      "bio": "Final-year student who enjoys UI design, chess and filter coffee.",
+      "image_url": "https://virtualwork.in/project-files/full-stack-development/avatars/avatar-1.png"
+    },
+    "expect": 200
+  },
+  {
+    "case": "a name in Hindi",
+    "body": {
+      "name": "अनन्या शर्मा",
+      "bio": "Final-year student who enjoys UI design, chess and filter coffee.",
+      "image_url": "https://virtualwork.in/project-files/full-stack-development/avatars/avatar-2.png"
+    },
+    "expect": 200
+  },
+  {
+    "case": "a bio of exactly 280 characters",
+    "body": {
+      "name": "Asha Verma",
+      "bio": "Learning every day. Learning every day. Learning every day. Learning every day. Learning every day. Learning every day. Learning every day. Learning every day. Learning every day. Learning every day. Learning every day. Learning every day. Learning every day. Keep going, always!!",
+      "image_url": "https://virtualwork.in/project-files/full-stack-development/avatars/avatar-1.png"
+    },
+    "expect": 200
+  },
+  {
+    "case": "the name is missing",
+    "body": {
+      "bio": "Final-year student who enjoys UI design, chess and filter coffee.",
+      "image_url": "https://virtualwork.in/project-files/full-stack-development/avatars/avatar-1.png"
+    },
+    "expect": 400
+  },
+  {
+    "case": "the name is only spaces",
+    "body": {
+      "name": "   ",
+      "bio": "Final-year student who enjoys UI design, chess and filter coffee.",
+      "image_url": "https://virtualwork.in/project-files/full-stack-development/avatars/avatar-1.png"
+    },
+    "expect": 400
+  },
+  {
+    "case": "a name of 61 characters",
+    "body": {
+      "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "bio": "Final-year student who enjoys UI design, chess and filter coffee.",
+      "image_url": "https://virtualwork.in/project-files/full-stack-development/avatars/avatar-1.png"
+    },
+    "expect": 400
+  },
+  {
+    "case": "the bio is empty",
+    "body": {
+      "name": "Asha Verma",
+      "bio": "",
+      "image_url": "https://virtualwork.in/project-files/full-stack-development/avatars/avatar-1.png"
+    },
+    "expect": 400
+  },
+  {
+    "case": "a bio of 281 characters",
+    "body": {
+      "name": "Asha Verma",
+      "bio": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "image_url": "https://virtualwork.in/project-files/full-stack-development/avatars/avatar-1.png"
+    },
+    "expect": 400
+  },
+  {
+    "case": "the image URL is missing",
+    "body": {
+      "name": "Asha Verma",
+      "bio": "Final-year student who enjoys UI design, chess and filter coffee."
+    },
+    "expect": 400
+  },
+  {
+    "case": "an http:// image URL",
+    "body": {
+      "name": "Asha Verma",
+      "bio": "Final-year student who enjoys UI design, chess and filter coffee.",
+      "image_url": "http://virtualwork.in/project-files/full-stack-development/avatars/avatar-1.png"
+    },
+    "expect": 400
+  },
+  {
+    "case": "an image URL without a scheme",
+    "body": {
+      "name": "Asha Verma",
+      "bio": "Final-year student who enjoys UI design, chess and filter coffee.",
+      "image_url": "virtualwork.in/avatar.png"
+    },
+    "expect": 400
+  },
+  {
+    "case": "a javascript: URL",
+    "body": {
+      "name": "Asha Verma",
+      "bio": "Final-year student who enjoys UI design, chess and filter coffee.",
+      "image_url": "javascript:alert(1)"
+    },
+    "expect": 400
+  },
+  {
+    "case": "an ftp:// URL",
+    "body": {
+      "name": "Asha Verma",
+      "bio": "Final-year student who enjoys UI design, chess and filter coffee.",
+      "image_url": "ftp://files.example/me.png"
+    },
+    "expect": 400
+  },
+  {
+    "case": "the name is a number",
+    "body": {
+      "name": 42,
+      "bio": "Final-year student who enjoys UI design, chess and filter coffee.",
+      "image_url": "https://virtualwork.in/project-files/full-stack-development/avatars/avatar-1.png"
+    },
+    "expect": 400
+  },
+  {
+    "case": "the bio is a list",
+    "body": {
+      "name": "Asha Verma",
+      "bio": [
+        "not",
+        "text"
+      ],
+      "image_url": "https://virtualwork.in/project-files/full-stack-development/avatars/avatar-1.png"
+    },
+    "expect": 400
+  }
+]
